@@ -2,9 +2,11 @@
 
 A comprehensive PHP wrapper for the JamboJet NSK (New Skies) API - providing complete airline booking and operations functionality.
 
-[![PHP Version](https://img.shields.io/badge/PHP-8.0%2B-blue)](https://php.net)
+[![tests](https://github.com/santosdave/Jambojet-Wrapper/actions/workflows/tests.yml/badge.svg)](https://github.com/santosdave/Jambojet-Wrapper/actions/workflows/tests.yml)
+[![PHP Version](https://img.shields.io/badge/PHP-8.1%2B-blue)](https://php.net)
+[![Latest Version](https://img.shields.io/packagist/v/santosdave/jambojet-laravel.svg)](https://packagist.org/packages/santosdave/jambojet-laravel)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![API Coverage](https://img.shields.io/badge/API%20Coverage-95%2B%25-brightgreen)](docs/)
+[![API Coverage](https://img.shields.io/badge/API%20Coverage-95%2B%25-brightgreen)](#-api-coverage)
 
 ## 🚀 Overview
 
@@ -154,37 +156,7 @@ echo "Booking successful! PNR: " . $recordLocator;
 
 ## 📚 Documentation
 
-### Service Documentation
-
-Comprehensive guides for each service module:
-
-- [Authentication Service](docs/services/AUTHENTICATION.md) - Token management, user sessions
-- [Booking Service](docs/services/BOOKING.md) - Flight search, booking creation, modifications
-- [Booking Passengers Service](docs/services/BOOKING_PASSENGERS.md) - Passenger operations, SSRs, documents
-- [Payment Service](docs/services/PAYMENT.md) - Payment processing, refunds, installments
-- [User Service](docs/services/USER.md) - User registration, authentication, profiles
-- [Trip Service](docs/services/TRIP.md) - Trip planning, multi-city bookings
-- [Resources Service](docs/services/RESOURCES.md) - Airports, countries, currencies
-- [Organizations Service v1](docs/services/ORGANIZATIONS_V1.md) - Organization management
-- [Organizations Service v2](docs/services/ORGANIZATIONS_V2.md) - Enhanced organization features
-- [Manifest Service](docs/services/MANIFEST.md) - Flight manifests, load sheets
-- [Voucher Service](docs/services/VOUCHER.md) - Voucher creation and management
-- [Settings Service](docs/services/SETTINGS.md) - Configuration and settings
-- [Messages Service](docs/services/MESSAGES.md) - Message queue operations
-
-### Complete Workflows
-
-Step-by-step implementation guides:
-
-- [Basic Booking Flow](docs/workflows/BASIC_FLOW.md) - Search → Book → Pay → Ticket
-- [Advanced Booking Flow](docs/workflows/ADVANCED_FLOW.md) - With ancillaries, modifications, groups
-
-### Additional Resources
-
-- [Error Handling Guide](docs/ERROR_HANDLING.md) - Exception handling and troubleshooting
-- [Validation Reference](docs/VALIDATION.md) - Input validation rules
-- [Testing Guide](docs/TESTING.md) - Unit and integration testing
-- [API Reference](docs/API_REFERENCE.md) - Complete endpoint documentation
+Each service module is a class under [`src/Services/`](src/Services/) with typed public methods; the [Core Services Overview](#-core-services-overview) below shows the main calls for booking, passengers, payments and ancillaries, and the [tests](tests/) show complete flows (token lifecycle, multiple accounts, response caching, retries). Per-service guides will be published in `docs/` as they are written.
 
 ## 🎯 Core Services Overview
 
@@ -288,13 +260,13 @@ Run the test suite:
 
 ```bash
 # Run all tests
-composer test
+vendor/bin/phpunit
 
 # Run specific test suite
 composer test -- --testsuite=Unit
 
 # Run with coverage
-composer test -- --coverage-html coverage/
+vendor/bin/phpunit --coverage-html coverage/
 ```
 
 ## 📊 API Coverage
@@ -344,31 +316,19 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for deta
 
 ```bash
 # Clone repository
-git clone https://github.com/santosdave/jambojet-nsk-api.git
-cd jambojet-nsk-api
+git clone https://github.com/santosdave/Jambojet-Wrapper.git
+cd Jambojet-Wrapper
 
 # Install dependencies
 composer install
 
-# Copy environment file
-cp .env.example .env
-
 # Run tests
-composer test
+vendor/bin/phpunit
 ```
 
 ### Coding Standards
 
-```bash
-# Check code style (PSR-12)
-composer lint
-
-# Fix code style
-composer lint:fix
-
-# Run static analysis
-composer analyse
-```
+Follow PSR-12. Keep the public API backwards compatible within a major version.
 
 ## 📝 Changelog
 
@@ -393,10 +353,8 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 
 ## 📞 Support
 
-- 📧 Email: support@santosdave.com
-- 🐛 Issues: [GitHub Issues](https://github.com/santosdave/jambojet-nsk-api/issues)
-- 📖 Documentation: [Full Documentation](docs/)
-- 💬 Discussions: [GitHub Discussions](https://github.com/santosdave/jambojet-nsk-api/discussions)
+- 🐛 Issues: [GitHub Issues](https://github.com/santosdave/Jambojet-Wrapper/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/santosdave/Jambojet-Wrapper/discussions)
 
 ## 🗺️ Roadmap
 
